@@ -1,0 +1,82 @@
+{
+  "simulator": {
+    "max_steps": 500,
+    "visualization": true
+  },
+  "environment": {
+    "type": "FarolEnvironment",
+    "width": 100,
+    "height": 100,
+    "farol_pos": [
+      50,
+      75
+    ],
+    "obstacles": []
+  },
+  "agents": [
+    {
+      "type": "FixedAgent",
+      "quantity": 1,
+      "initial_position": "random",
+      "trainable": false,
+      "policy": {
+        "type": "greedy",
+        "range": 3
+      }
+    },
+    {
+      "type": "LearningAgent",
+      "quantity": 1,
+      "initial_position": "random",
+      "trainable": true,
+      "strategy_type": "genetic",
+      "policy": {
+        "range": 3
+      },
+      "strategy_conf": {
+        "population_size": 100,
+        "mutation_rate": 0.01,
+        "num_generations": 50,
+        "tournament_size": 3,
+        "elitism_frac": 0.2,
+        "hidden": [
+          16,
+          8
+        ],
+        "steps_per_evaluation": 1500,
+        "mutation_std": 0.1
+      }
+    },
+    {
+      "type": "LearningAgent",
+      "quantity": 1,
+      "initial_position": [
+        [
+          0,
+          0
+        ]
+      ],
+      "trainable": true,
+      "strategy_type": "dqn",
+      "policy": {
+        "range": 3
+      },
+      "strategy_conf": {
+        "hidden": [
+          16,
+          8
+        ],
+        "episodes": 100,
+        "steps_per_ep": 1000,
+        "gamma": 0.99,
+        "epsilon": 0.7,
+        "epsilon_min": 0.1,
+        "epsilon_decay": 0.985,
+        "batch_size": 32,
+        "target_update_freq": 50,
+        "memory_size": 50000,
+        "learning_rate": 0.002
+      }
+    }
+  ]
+}
